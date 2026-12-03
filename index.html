@@ -1,0 +1,1261 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101322">
+<title>The Little Escape — Paling Ku Sayang Satu Bumi</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap');
+
+:root {
+  --night:#0d1020;
+  --ink:#f8f1e8;
+  --muted:#b9bfd0;
+  --gold:#f4d28b;
+  --rose:#f3b9c8;
+  --lav:#bcb9f2;
+  --glass:rgba(26,31,53,.72);
+  --line:rgba(255,255,255,.13);
+}
+
+* { box-sizing:border-box; }
+
+html { scroll-behavior:smooth; }
+
+body {
+  margin:0;
+  background:var(--night);
+  color:var(--ink);
+  font-family:'DM Sans',sans-serif;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+#sky {
+  position:fixed;
+  inset:0;
+  z-index:-2;
+  background:radial-gradient(
+    ellipse at 50% 0%,
+    #323858 0%,
+    #171d34 38%,
+    #0d1020 78%
+  );
+  overflow:hidden;
+}
+
+#sky:after {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(
+    180deg,
+    transparent 40%,
+    #0d1020 100%
+  );
+}
+
+.star {
+  position:absolute;
+  width:2px;
+  height:2px;
+  border-radius:50%;
+  background:#fff4d5;
+  box-shadow:0 0 8px #fff4d5;
+  animation:blink var(--d) ease-in-out infinite alternate;
+}
+
+@keyframes blink {
+  to {
+    opacity:.12;
+    transform:scale(.55);
+  }
+}
+
+.shooting {
+  position:fixed;
+  width:110px;
+  height:1px;
+  background:linear-gradient(90deg,#fff,transparent);
+  transform:rotate(-35deg);
+  opacity:0;
+  z-index:-1;
+  animation:shoot 9s linear infinite;
+}
+
+@keyframes shoot {
+  0%,80% {
+    opacity:0;
+    transform:translate(0,0) rotate(-35deg);
+  }
+  82% { opacity:.9; }
+  100% {
+    opacity:0;
+    transform:translate(-340px,220px) rotate(-35deg);
+  }
+}
+
+nav {
+  max-width:980px;
+  margin:auto;
+  padding:20px 22px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  font-size:11px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  color:#d6d7e4;
+}
+
+.brand {
+  color:var(--gold);
+  font-weight:700;
+}
+
+.sound {
+  border:1px solid var(--line);
+  border-radius:30px;
+  background:#ffffff08;
+  color:var(--ink);
+  padding:8px 12px;
+  font:11px 'DM Sans';
+  cursor:pointer;
+}
+
+main {
+  max-width:850px;
+  margin:auto;
+  padding:0 20px 80px;
+}
+
+.hero {
+  text-align:center;
+  padding:64px 10px 48px;
+  position:relative;
+}
+
+.moon {
+  font-size:42px;
+  color:var(--gold);
+  filter:drop-shadow(0 0 22px #f4d28b88);
+  animation:float 5s ease-in-out infinite;
+}
+
+@keyframes float {
+  50% { transform:translateY(-8px); }
+}
+
+.kicker {
+  font-size:10px;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  color:var(--gold);
+  margin:17px 0;
+}
+
+.hero h1 {
+  font:clamp(48px,10vw,88px)/.98 'Playfair Display',serif;
+  font-weight:400;
+  margin:16px 0 20px;
+  letter-spacing:-2px;
+}
+
+.hero h1 em {
+  color:var(--gold);
+  font-weight:400;
+}
+
+.hero p {
+  max-width:520px;
+  margin:0 auto;
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.9;
+}
+
+.btn {
+  border:0;
+  border-radius:30px;
+  padding:13px 20px;
+  background:linear-gradient(135deg,#f8dfaa,#dfb86e);
+  color:#242033;
+  font:700 11px 'DM Sans';
+  letter-spacing:1px;
+  cursor:pointer;
+  transition:.2s;
+  box-shadow:0 8px 28px #e8c47b22;
+}
+
+.btn:hover {
+  transform:translateY(-2px);
+  box-shadow:0 12px 34px #e8c47b44;
+}
+
+.btn.outline {
+  background:transparent;
+  border:1px solid #d9bd83;
+  color:var(--gold);
+  box-shadow:none;
+}
+
+.hero .btn { margin-top:27px; }
+
+.panel {
+  position:relative;
+  margin:20px 0;
+  padding:27px;
+  border:1px solid var(--line);
+  border-radius:23px;
+  background:linear-gradient(
+    145deg,
+    rgba(34,41,68,.82),
+    rgba(20,25,44,.83)
+  );
+  backdrop-filter:blur(12px);
+  box-shadow:0 18px 60px #0003;
+  overflow:hidden;
+}
+
+.panel:before {
+  content:"";
+  position:absolute;
+  width:180px;
+  height:180px;
+  border-radius:50%;
+  right:-110px;
+  top:-110px;
+  background:#f4d28b0b;
+  pointer-events:none;
+}
+
+.panel-head {
+  display:flex;
+  gap:14px;
+  align-items:flex-start;
+  margin-bottom:16px;
+}
+
+.num {
+  width:34px;
+  height:34px;
+  flex:none;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  border:1px solid #d9bd8366;
+  color:var(--gold);
+  font:13px 'Playfair Display';
+}
+
+.panel h2 {
+  font:26px 'Playfair Display';
+  font-weight:400;
+  margin:0 0 6px;
+}
+
+.panel .desc {
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.8;
+  margin:0;
+}
+
+.center { text-align:center; }
+
+.center .panel-head { justify-content:center; }
+
+.center .panel-head>div:last-child {
+  text-align:left;
+}
+
+.grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:10px;
+  margin-top:18px;
+}
+
+.tile {
+  padding:16px;
+  border:1px solid var(--line);
+  border-radius:15px;
+  background:#ffffff08;
+  color:var(--ink);
+  text-align:left;
+  cursor:pointer;
+  transition:.2s;
+  font:13px/1.5 'DM Sans';
+}
+
+.tile:hover,
+.tile.active {
+  border-color:#e5c982;
+  background:#e5c98213;
+  transform:translateY(-2px);
+}
+
+.tile b {
+  display:block;
+  font:17px 'Playfair Display';
+  margin:4px 0;
+}
+
+.tile span {
+  font-size:11px;
+  color:var(--muted);
+}
+
+.response {
+  display:none;
+  margin-top:15px;
+  padding:16px;
+  border-radius:14px;
+  background:#f1d28b12;
+  border:1px solid #f1d28b30;
+  color:#f8dfaa;
+  font:14px/1.8 'Playfair Display';
+}
+
+.response.show {
+  display:block;
+  animation:appear .5s;
+}
+
+@keyframes appear {
+  from {
+    opacity:0;
+    transform:translateY(8px);
+  }
+  to {
+    opacity:1;
+    transform:none;
+  }
+}
+
+.breath {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  margin:22px auto 8px;
+}
+
+.orb {
+  width:95px;
+  height:95px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  background:radial-gradient(
+    circle,
+    #f4d28b55,
+    #c6a4e022 65%,
+    transparent 70%
+  );
+  border:1px solid #f4d28b55;
+  color:#ffe7b4;
+  font:13px 'Playfair Display';
+  box-shadow:0 0 40px #e8c47b18;
+}
+
+.orb.breathe {
+  animation:breathe 8s ease-in-out infinite;
+}
+
+@keyframes breathe {
+  0%,100% {
+    transform:scale(.78);
+    box-shadow:0 0 20px #e8c47b18;
+  }
+  50% {
+    transform:scale(1.16);
+    box-shadow:0 0 50px #e8c47b44;
+  }
+}
+
+#catchArea {
+  height:220px;
+  position:relative;
+  border:1px solid #ffffff16;
+  border-radius:17px;
+  margin:17px 0 10px;
+  overflow:hidden;
+  background:radial-gradient(
+    ellipse at bottom,
+    #253e4c,
+    #121a2c 75%
+  );
+}
+
+.firefly {
+  position:absolute;
+  border:0;
+  background:none;
+  color:#ffe7a8;
+  font-size:27px;
+  cursor:pointer;
+  filter:drop-shadow(0 0 12px #ffe58a);
+  animation:float 1.7s infinite alternate;
+}
+
+.counter {
+  color:var(--gold);
+  font-size:11px;
+  letter-spacing:2px;
+}
+
+.game-note {
+  font-size:12px;
+  color:var(--muted);
+  min-height:20px;
+}
+
+.arena {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  margin-top:17px;
+}
+
+.arena-card {
+  min-height:130px;
+  padding:18px;
+  border-radius:16px;
+  border:1px solid var(--line);
+  background:linear-gradient(
+    145deg,
+    #4b3d4b44,
+    #ffffff06
+  );
+  cursor:pointer;
+  color:var(--ink);
+  text-align:left;
+}
+
+.arena-card:hover {
+  border-color:var(--rose);
+  background:#eeb9c916;
+}
+
+.arena-card .symbol { font-size:25px; }
+
+.arena-card strong {
+  display:block;
+  font:18px 'Playfair Display';
+  margin:9px 0 4px;
+}
+
+.arena-card small {
+  color:var(--muted);
+  line-height:1.5;
+}
+
+.ticket {
+  margin-top:18px;
+  padding:23px 16px;
+  border:1px dashed #e3c47f;
+  border-radius:17px;
+  background:linear-gradient(
+    135deg,
+    #e8c77b12,
+    #ffffff05
+  );
+  position:relative;
+}
+
+.ticket:before,
+.ticket:after {
+  content:"";
+  position:absolute;
+  top:50%;
+  width:18px;
+  height:18px;
+  border-radius:50%;
+  background:#202640;
+}
+
+.ticket:before { left:-10px; }
+.ticket:after { right:-10px; }
+
+.ticket .tiny {
+  font-size:9px;
+  letter-spacing:3px;
+  color:var(--gold);
+}
+
+.ticket h3 {
+  font:25px 'Playfair Display';
+  font-weight:400;
+  color:#ffe3a9;
+  margin:10px;
+}
+
+.ticket p {
+  font-size:12px;
+  line-height:1.9;
+  color:#d8d4d0;
+}
+
+.letter {
+  display:none;
+  background:#f1e5cb;
+  color:#3a3034;
+  padding:25px;
+  border-radius:4px;
+  text-align:left;
+  white-space:pre-line;
+  font:16px/1.9 'Playfair Display';
+  box-shadow:0 18px 40px #0005;
+  margin-top:18px;
+}
+
+.letter.show {
+  display:block;
+  animation:appear .7s;
+}
+
+.letter .sign {
+  color:#8b5d58;
+  font-style:italic;
+}
+
+.final {
+  padding:40px 20px;
+  text-align:center;
+}
+
+.final blockquote {
+  font:clamp(22px,5vw,34px)/1.5 'Playfair Display';
+  font-style:italic;
+  color:#f6dfb2;
+  margin:18px auto;
+  max-width:650px;
+}
+
+.final .earth { font-size:28px; }
+
+.footer {
+  text-align:center;
+  color:#788098;
+  font-size:10px;
+  letter-spacing:2px;
+  padding:30px 0;
+}
+
+.toast {
+  position:fixed;
+  bottom:22px;
+  left:50%;
+  transform:translate(-50%,20px);
+  background:#f5dfb5;
+  color:#282237;
+  border-radius:30px;
+  padding:11px 17px;
+  font-size:12px;
+  opacity:0;
+  transition:.3s;
+  z-index:10;
+  pointer-events:none;
+}
+
+.toast.show {
+  opacity:1;
+  transform:translate(-50%,0);
+}
+
+@media(max-width:560px) {
+  nav { padding:16px; }
+  .hero { padding:48px 4px 36px; }
+  .panel { padding:21px 17px; }
+  .grid,.arena { grid-template-columns:1fr 1fr; }
+  .tile { padding:13px; }
+  .panel h2 { font-size:23px; }
+}
+</style>
+</head>
+
+<body>
+
+<div id="sky"></div>
+<div class="shooting" style="top:17%;right:8%"></div>
+
+<nav>
+  <div class="brand">✦ THE LITTLE ESCAPE</div>
+  <button class="sound" id="soundBtn" onclick="toggleSound()">
+    ♫ SOUND: OFF
+  </button>
+</nav>
+
+<main>
+
+<header class="hero">
+  <div class="moon">☾</div>
+
+  <div class="kicker">a little universe, made for you</div>
+
+  <h1>
+    The Little<br>
+    <em>Escape.</em>
+  </h1>
+
+  <p>
+    For the days that feel a little too full.<br>
+    A soft place to land, a tiny game to play,
+    and a reminder that someone is missing you
+    from somewhere.
+  </p>
+
+  <button class="btn"
+    onclick="document.getElementById('pause').scrollIntoView({behavior:'smooth'})">
+    COME IN, BABY ✧
+  </button>
+</header>
+
+<!-- SECTION 01 -->
+
+<section class="panel center" id="pause">
+
+  <div class="panel-head">
+    <div class="num">01</div>
+    <div>
+      <h2>First, take a breath.</h2>
+      <p class="desc">
+        You can put everything down for a moment.
+        Nothing here is urgent.
+      </p>
+    </div>
+  </div>
+
+  <div class="breath">
+    <div class="orb" id="orb">breathe in</div>
+  </div>
+
+  <p class="desc" id="breathText">
+    Follow the little light. Inhale... and exhale.
+  </p>
+
+  <button class="btn outline" onclick="startBreath()">
+    A 20-SECOND RESET
+  </button>
+
+  <div class="kicker" style="margin-top:24px">
+    what does your heart need?
+  </div>
+
+  <div class="grid">
+
+    <button class="tile" onclick="need(this,'comfort')">
+      ☁️
+      <b>A little comfort</b>
+      <span>For a heavy kind of day</span>
+    </button>
+
+    <button class="tile" onclick="need(this,'quiet')">
+      🌙
+      <b>A quiet moment</b>
+      <span>For when you need stillness</span>
+    </button>
+
+    <button class="tile" onclick="need(this,'laugh')">
+      ✨
+      <b>A tiny laugh</b>
+      <span>For a little bit of silly</span>
+    </button>
+
+    <button class="tile" onclick="need(this,'hug')">
+      🫂
+      <b>A big hug</b>
+      <span>For when you miss someone</span>
+    </button>
+
+  </div>
+
+  <div class="response" id="needResponse"></div>
+
+</section>
+
+<!-- SECTION 02 -->
+
+<section class="panel">
+
+  <div class="panel-head">
+    <div class="num">02</div>
+    <div>
+      <h2>Catch the little stars.</h2>
+      <p class="desc">
+        A tiny distraction. Catch seven fireflies
+        and collect a pocketful of starlight.
+      </p>
+    </div>
+  </div>
+
+  <div class="counter">
+    STARS COLLECTED &nbsp;
+    <span id="score">0</span> / 7
+  </div>
+
+  <div id="catchArea"></div>
+
+  <p class="game-note" id="gameNote">
+    Press start when you're ready.
+    No high scores, no pressure.
+  </p>
+
+  <button class="btn outline" onclick="startGame()">
+    START THE LITTLE GAME ✦
+  </button>
+
+  <div class="response" id="starReward">
+    You collected seven little lights.
+    If I could, I'd turn every single one
+    into a kiss on your forehead. ♡
+  </div>
+
+</section>
+
+<!-- SECTION 03 -->
+
+<section class="panel">
+
+  <div class="panel-head">
+    <div class="num">03</div>
+    <div>
+      <h2>A tiny choice, a tiny adventure.</h2>
+      <p class="desc">
+        A little nod to the story you wanted
+        to see on the big screen. Choose your path.
+      </p>
+    </div>
+  </div>
+
+  <div class="arena">
+
+    <button class="arena-card" onclick="adventure('forest')">
+      <div class="symbol">🌲</div>
+      <strong>The Quiet Woods</strong>
+      <small>
+        Find a peaceful corner, away from the noise.
+      </small>
+    </button>
+
+    <button class="arena-card" onclick="adventure('stars')">
+      <div class="symbol">🏹</div>
+      <strong>Starfall Arena</strong>
+      <small>
+        Follow the glowing trail. Your only mission is joy.
+      </small>
+    </button>
+
+    <button class="arena-card" onclick="adventure('lake')">
+      <div class="symbol">🌊</div>
+      <strong>Moonlit Lake</strong>
+      <small>
+        Let the water carry today's worries away.
+      </small>
+    </button>
+
+    <button class="arena-card" onclick="adventure('home')">
+      <div class="symbol">🏡</div>
+      <strong>Somewhere Cozy</strong>
+      <small>
+        Blanket, snacks, and absolutely no obligations.
+      </small>
+    </button>
+
+  </div>
+
+  <div class="response" id="adventureResult"></div>
+
+</section>
+
+<!-- SECTION 04 -->
+
+<section class="panel center">
+
+  <div class="panel-head">
+    <div class="num">04</div>
+    <div>
+      <h2>The cinema that never closes.</h2>
+      <p class="desc">
+        The movie may leave the theatre.
+        Our movie date doesn't have to.
+      </p>
+    </div>
+  </div>
+
+  <div class="ticket">
+
+    <div class="tiny">
+      A VERY SPECIAL, NON-REFUNDABLE INVITATION
+    </div>
+
+    <h3>✦ PRIVATE MOVIE DATE ✦</h3>
+
+    <p>
+      <b>ADMIT:</b> Baby + Fishbin<br>
+      <b>FEATURE:</b> The Hunger Games (or anything you choose)<br>
+      <b>DRESS CODE:</b> Comfy clothes<br>
+      <b>REQUIRED:</b> Popcorn, snacks & your favourite person<br>
+      <b>LOCATION:</b> Wherever we can be together
+    </p>
+
+    <div class="tiny">
+      VALID FOREVER · ONE VERY EAGER DATE
+    </div>
+
+  </div>
+
+  <p class="desc" style="margin:17px auto">
+    We'll make our own little premiere.
+    I'll save you the best seat, right next to me.
+  </p>
+
+  <button class="btn" onclick="toast('Your VIP ticket is officially reserved. 🍿')">
+    ACCEPT MY INVITATION ♡
+  </button>
+
+</section>
+
+<!-- SECTION 05 -->
+
+<section class="panel center">
+
+  <div class="panel-head">
+    <div class="num">05</div>
+    <div>
+      <h2>Something I want you to know.</h2>
+      <p class="desc">
+        A little letter. Open it whenever
+        you need a reminder.
+      </p>
+    </div>
+  </div>
+
+  <button class="btn" onclick="openLetter()">
+    UNFOLD YOUR LETTER ✉
+  </button>
+
+  <div class="letter" id="letter">
+
+Hey, baby.
+
+I know lately life has been asking a lot from you.
+New things to learn, places to be, people and
+responsibilities that need a piece of your time.
+
+I hope you know you don't have to give every
+last bit of yourself away.
+
+You deserve your own time, too.
+You deserve slow mornings, quiet evenings,
+silly little joys, and moments when nobody
+needs anything from you.
+
+I wish I could be there right now.
+I'd probably just sit next to you, steal a little
+space under your blanket, bring you something
+nice to eat, and hold you until the day feels
+less heavy.
+
+If I could teleport anywhere right now,
+I wouldn't choose a beautiful place.
+I'd choose wherever you are.
+
+Because honestly, the place I want to be
+isn't a destination. It's beside you.
+
+Until I can give you that hug in person,
+I hope this tiny world makes you smile.
+
+Take your time, rest when you can,
+and be gentle with yourself, okay?
+
+I'm missing you.
+I'm rooting for you.
+And I'm always, always on your side.
+
+    <span class="sign">
+A little kiss from your Fishbin ♡
+    </span>
+
+  </div>
+
+</section>
+
+<!-- FINAL MESSAGE -->
+
+<section class="final">
+
+  <div class="earth">🌍 ♡</div>
+
+  <div class="kicker">one last thing, baby</div>
+
+  <blockquote>
+    “If I could teleport anywhere right now,
+    I wouldn't choose a beautiful place.
+    I'd choose wherever you are.”
+  </blockquote>
+
+
+  <p style="color:var(--muted);font-size:12px;line-height:1.8;margin-top:18px">
+    This little universe is yours.
+    Come back whenever you need a softer place to land.
+  </p>
+
+</section>
+
+<div class="footer">
+  MADE WITH LOVE, LONGING & A LITTLE BIT OF STARLIGHT · FISHBIN ♡
+</div>
+
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+
+// ===================================
+// 01. GENERATE BACKGROUND STARS
+// ===================================
+
+const sky = document.getElementById('sky');
+
+for (let i = 0; i < 125; i++) {
+
+  let s = document.createElement('i');
+
+  s.className = 'star';
+  s.style.left = Math.random() * 100 + '%';
+  s.style.top = Math.random() * 100 + '%';
+
+  s.style.setProperty(
+    '--d',
+    (2 + Math.random() * 4) + 's'
+  );
+
+  s.style.animationDelay = Math.random() * 5 + 's';
+  s.style.opacity = .2 + Math.random() * .7;
+
+  sky.appendChild(s);
+}
+
+
+// ===================================
+// 02. MOOD SELECTOR
+// ===================================
+
+function need(el, type) {
+
+  document.querySelectorAll('.tile').forEach(x => {
+    x.classList.remove('active');
+  });
+
+  el.classList.add('active');
+
+  let msgs = {
+
+    comfort:
+    "You are doing enough, baby. Even when today only has enough energy for the basics, that is still enough. You don't have to prove your worth by how much you get done. 🤍",
+
+    quiet:
+    "Here's your permission slip to pause. The messages can wait, the to-do list can wait. Let this moment belong only to you. 🌙",
+
+    laugh:
+    "Breaking news: a very handsome person is currently missing you at an unreasonable level. Sources confirm he would trade several snacks for one hug. ✨",
+
+    hug:
+    "Close your eyes for a second. Imagine my arms around you, one hand gently on your back. No fixing, no questions. Just us, and a very long hug. 🫂"
+
+  };
+
+  let r = document.getElementById('needResponse');
+
+  r.textContent = msgs[type];
+  r.classList.add('show');
+
+}
+
+
+// ===================================
+// 03. BREATHING EXERCISE
+// ===================================
+
+let breathTimer;
+
+function startBreath() {
+
+  clearInterval(breathTimer);
+
+  let n = 0;
+
+  let orb = document.getElementById('orb');
+  let t = document.getElementById('breathText');
+
+  orb.classList.add('breathe');
+
+  let phases = [
+    'breathe in',
+    'hold gently',
+    'breathe out',
+    'rest'
+  ];
+
+  let lines = [
+    'Inhale slowly. You are safe in this moment.',
+    'Hold softly. There is nowhere else you need to be.',
+    'Exhale. Let your shoulders drop.',
+    'Rest. You are allowed to take up space and take a break.'
+  ];
+
+  function tick() {
+
+    let p = n % 4;
+
+    orb.textContent = phases[p];
+    t.textContent = lines[p];
+
+    n++;
+
+    if (n >= 8) {
+
+      clearInterval(breathTimer);
+
+      orb.classList.remove('breathe');
+
+      orb.textContent = 'well done ♡';
+
+      t.textContent =
+        'A little more room to breathe. That’s all this moment needed.';
+
+    }
+
+  }
+
+  tick();
+
+  breathTimer = setInterval(tick, 2500);
+
+}
+
+
+// ===================================
+// 04. CATCH THE LITTLE STARS
+// ===================================
+
+let score = 0;
+let gameInterval;
+
+function startGame() {
+
+  clearInterval(gameInterval);
+
+  score = 0;
+
+  document.getElementById('score').textContent = 0;
+
+  document.getElementById('starReward').classList.remove('show');
+
+  document.getElementById('gameNote').textContent =
+    'Tap the little lights before they drift away!';
+
+  spawnFirefly();
+
+  gameInterval = setInterval(spawnFirefly, 900);
+
+}
+
+function spawnFirefly() {
+
+  let area = document.getElementById('catchArea');
+
+  area.innerHTML = '';
+
+  if (score >= 7) {
+
+    clearInterval(gameInterval);
+
+    document.getElementById('gameNote').textContent =
+      'You did it. A pocketful of starlight, collected by you.';
+
+    document.getElementById('starReward').classList.add('show');
+
+    return;
+
+  }
+
+  let b = document.createElement('button');
+
+  b.className = 'firefly';
+
+  b.textContent = ['✦', '✧', '✨'][
+    Math.floor(Math.random() * 3)
+  ];
+
+  b.style.left = (7 + Math.random() * 83) + '%';
+  b.style.top = (9 + Math.random() * 70) + '%';
+
+  b.onclick = () => {
+
+    score++;
+
+    document.getElementById('score').textContent = score;
+
+    spawnFirefly();
+
+  };
+
+  area.appendChild(b);
+
+}
+
+
+// ===================================
+// 05. MINI ADVENTURE
+// ===================================
+
+function adventure(which) {
+
+  let map = {
+
+    forest:
+    "You find a tiny cabin beneath the trees. There's a warm drink waiting, a soft blanket, and absolutely no one asking you to hurry. Stay as long as you like. 🌲",
+
+    stars:
+    "A golden trail leads you through the arena. Your token isn't a weapon. It's a little glowing reminder: you are loved, and you don't have to fight every battle alone. 🏹",
+
+    lake:
+    "The moon paints a silver path across the water. You sit by the shore, breathe in, breathe out. For tonight, that's enough. 🌊",
+
+    home:
+    "The door opens to a cosy room. Your favourite snacks are on the table. Someone saved the softest spot on the couch just for you. 🏡"
+
+  };
+
+  let r = document.getElementById('adventureResult');
+
+  r.textContent = map[which];
+
+  r.classList.add('show');
+
+}
+
+
+// ===================================
+// 06. SECRET LOVE LETTER
+// ===================================
+
+function openLetter() {
+
+  document.getElementById('letter').classList.add('show');
+
+  document.getElementById('letter').scrollIntoView({
+    behavior:'smooth',
+    block:'center'
+  });
+
+}
+
+
+// ===================================
+// 07. TOAST NOTIFICATION
+// ===================================
+
+function toast(msg) {
+
+  let t = document.getElementById('toast');
+
+  t.textContent = msg;
+
+  t.classList.add('show');
+
+  setTimeout(() => {
+    t.classList.remove('show');
+  }, 2600);
+
+}
+
+
+// ===================================
+// 08. AMBIENT SOUND
+// ===================================
+
+let audioCtx = null;
+let soundOn = false;
+
+let notes = [
+  523.25,
+  659.25,
+  783.99,
+  659.25
+];
+
+function toggleSound() {
+
+  soundOn = !soundOn;
+
+  document.getElementById('soundBtn').textContent =
+    '♫ SOUND: ' + (soundOn ? 'ON' : 'OFF');
+
+  if (soundOn) {
+
+    try {
+
+      audioCtx = audioCtx ||
+        new (window.AudioContext || window.webkitAudioContext)();
+
+      let i = 0;
+
+      function ping() {
+
+        if (!soundOn) return;
+
+        let o = audioCtx.createOscillator();
+        let g = audioCtx.createGain();
+
+        o.type = 'sine';
+
+        o.frequency.value = notes[i++ % notes.length];
+
+        g.gain.setValueAtTime(.0001, audioCtx.currentTime);
+
+        g.gain.exponentialRampToValueAtTime(
+          .035,
+          audioCtx.currentTime + .05
+        );
+
+        g.gain.exponentialRampToValueAtTime(
+          .0001,
+          audioCtx.currentTime + .8
+        );
+
+        o.connect(g);
+        g.connect(audioCtx.destination);
+
+        o.start();
+
+        o.stop(audioCtx.currentTime + .85);
+
+        setTimeout(ping, 1150);
+
+      }
+
+      ping();
+
+    } catch(e) {
+
+      console.log('Audio unavailable');
+
+    }
+
+  }
+
+}
+
+</script>
+
+</body>
+</html>
